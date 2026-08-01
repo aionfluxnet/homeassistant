@@ -7,8 +7,11 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
+    CONCENTRATION_PARTS_PER_MILLION,
     PERCENTAGE,
     UnitOfElectricPotential,
+    UnitOfLength,
+    UnitOfPressure,
     UnitOfTemperature,
     UnitOfTime,
 )
@@ -21,15 +24,19 @@ from .coordinator import AionFluxCoordinator
 
 # (key, source, name, unit, device_class, state_class, icon)
 SENSOR_TYPES: list[tuple] = [
-    ("temperature",  "telemetry", "Temperature",     UnitOfTemperature.CELSIUS,       SensorDeviceClass.TEMPERATURE,     SensorStateClass.MEASUREMENT,        "mdi:thermometer"),
-    ("humidity",     "telemetry", "Humidity",        PERCENTAGE,                      SensorDeviceClass.HUMIDITY,        SensorStateClass.MEASUREMENT,        "mdi:water-percent"),
-    ("range",        "telemetry", "Range",           "mm",                            SensorDeviceClass.DISTANCE,        SensorStateClass.MEASUREMENT,        "mdi:ruler"),
-    ("battery_mv",   "telemetry", "Battery Voltage", UnitOfElectricPotential.MILLIVOLT, SensorDeviceClass.VOLTAGE,       SensorStateClass.MEASUREMENT,        "mdi:battery"),
-    ("interval_min", "telemetry", "Uplink Interval", "min",                           None,                              SensorStateClass.MEASUREMENT,        "mdi:timer-outline"),
-    ("uptime_sec",   "telemetry", "Uptime",          UnitOfTime.SECONDS,              SensorDeviceClass.DURATION,        SensorStateClass.TOTAL_INCREASING,   "mdi:clock-outline"),
-    ("last_rssi",    "device",    "RSSI",            "dBm",                           SensorDeviceClass.SIGNAL_STRENGTH, SensorStateClass.MEASUREMENT,        "mdi:signal"),
-    ("last_snr",     "device",    "SNR",             "dB",                            None,                              SensorStateClass.MEASUREMENT,        "mdi:signal-variant"),
-    ("active_alerts","alerts",    "Active Alerts",   None,                            None,                              SensorStateClass.MEASUREMENT,        "mdi:alert-circle"),
+    ("temperature",  "telemetry", "Temperature",     UnitOfTemperature.CELSIUS,           SensorDeviceClass.TEMPERATURE,          SensorStateClass.MEASUREMENT,        "mdi:thermometer"),
+    ("humidity",     "telemetry", "Humidity",        PERCENTAGE,                          SensorDeviceClass.HUMIDITY,             SensorStateClass.MEASUREMENT,        "mdi:water-percent"),
+    ("co2_ppm",      "telemetry", "CO₂",             CONCENTRATION_PARTS_PER_MILLION,     SensorDeviceClass.CO2,                  SensorStateClass.MEASUREMENT,        "mdi:molecule-co2"),
+    ("pressure_hpa", "telemetry", "Pressure",        UnitOfPressure.HPA,                  SensorDeviceClass.ATMOSPHERIC_PRESSURE, SensorStateClass.MEASUREMENT,        "mdi:gauge"),
+    ("range",        "telemetry", "Range",           UnitOfLength.MILLIMETERS,            SensorDeviceClass.DISTANCE,             SensorStateClass.MEASUREMENT,        "mdi:ruler"),
+    ("soil_adc",     "telemetry", "Soil Moisture",   None,                                None,                                   SensorStateClass.MEASUREMENT,        "mdi:sprout"),
+    ("leaf_humidity","telemetry", "Leaf Humidity",   PERCENTAGE,                          SensorDeviceClass.HUMIDITY,             SensorStateClass.MEASUREMENT,        "mdi:leaf"),
+    ("battery_mv",   "telemetry", "Battery Voltage", UnitOfElectricPotential.MILLIVOLT,   SensorDeviceClass.VOLTAGE,              SensorStateClass.MEASUREMENT,        "mdi:battery"),
+    ("interval_min", "telemetry", "Uplink Interval", UnitOfTime.MINUTES,                  None,                                   SensorStateClass.MEASUREMENT,        "mdi:timer-outline"),
+    ("uptime_sec",   "telemetry", "Uptime",          UnitOfTime.SECONDS,                  SensorDeviceClass.DURATION,             SensorStateClass.TOTAL_INCREASING,   "mdi:clock-outline"),
+    ("last_rssi",    "device",    "RSSI",            "dBm",                               SensorDeviceClass.SIGNAL_STRENGTH,      SensorStateClass.MEASUREMENT,        "mdi:signal"),
+    ("last_snr",     "device",    "SNR",             "dB",                                None,                                   SensorStateClass.MEASUREMENT,        "mdi:signal-variant"),
+    ("active_alerts","alerts",    "Active Alerts",   None,                                None,                                   SensorStateClass.MEASUREMENT,        "mdi:alert-circle"),
 ]
 
 
