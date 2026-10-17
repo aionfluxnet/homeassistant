@@ -6,6 +6,7 @@ Integrates [AionFlux](https://aionflux.net) IoT platform devices as entities in 
 
 - **Sensors** per device: temperature, humidity, distance (range), battery voltage, RSSI, SNR, uplink interval, uptime, active alert count
 - **Binary sensor**: online/offline connectivity status
+- **Switches**: one per relay channel on devices that support it (e.g. the AgroSense 4-Channel Relay) — turn on/off from HA, state reflects the device's real reported state. Uses a custom relay name if you've set one in the AionFlux app/console.
 - **Automatic polling** — configurable interval (10–300 s, default 30 s)
 - **HACS** compatible
 
@@ -22,7 +23,7 @@ Copy `custom_components/aionflux/` to your HA `config/custom_components/` direct
 
 ## Configuration
 
-1. Generate an API key in AionFlux → **Settings → Integrations**
+1. Generate an API key in AionFlux → **Settings → Integrations**. If you have any relay devices and want to control them from HA, grant the key the **devices:command** scope — without it, switches will show up but turning them on/off will fail.
 2. In HA: **Settings → Devices & Services → Add Integration → AionFlux**
 3. Enter:
    - **API URL**: `https://api.aionflux.net` (or your self-hosted instance)
@@ -45,5 +46,6 @@ For each enrolled AionFlux device, the following entities are created (only if t
 | Uptime | Sensor | s |
 | Active Alerts | Sensor | count |
 | Online | Binary Sensor | — |
+| Relay 1–4 (or custom name) | Switch | — |
 
 All entities are grouped under a HA Device per AionFlux device, identified by `dev_eui`.
