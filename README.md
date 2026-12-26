@@ -5,7 +5,7 @@ Integrates [AionFlux](https://aionflux.net) IoT platform devices as entities in 
 ## Features
 
 - **Sensors** per device: temperature, humidity, distance (range), battery voltage, RSSI, SNR, uplink interval, uptime, active alert count
-- **Binary sensor**: online/offline connectivity status
+- **Binary sensors**: online/offline connectivity, door open/closed, water leak (moisture)
 - **Switches**: one per relay channel on devices that support it (e.g. the AgroSense 4-Channel Relay) — turn on/off from HA, state reflects the device's real reported state. Uses a custom relay name if you've set one in the AionFlux app/console.
 - **Automatic polling** — configurable interval (10–300 s, default 30 s)
 - **HACS** compatible
@@ -46,6 +46,10 @@ For each enrolled AionFlux device, the following entities are created (only if t
 | Uptime | Sensor | s |
 | Active Alerts | Sensor | count |
 | Online | Binary Sensor | — |
+| Door | Binary Sensor | open/closed |
+| Water Leak | Binary Sensor | wet/dry |
+| Leaks / Leak Time (last 12 h) | Sensor | count / s |
+| Open Count / Last Open Duration | Sensor | count / s |
 | Relay 1–4 (or custom name) | Switch | — |
 
 All entities are grouped under a HA Device per AionFlux device, identified by `dev_eui`.

@@ -24,6 +24,8 @@ async def async_setup_entry(
     for device_id, device in coordinator.data.items():
         if device.get("telemetry", {}).get("door_open") is not None:
             entities.append(AionFluxDoorSensor(coordinator, device_id))
+        if device.get("telemetry", {}).get("water_leak") is not None:
+            entities.append(AionFluxLeakSensor(coordinator, device_id))
     async_add_entities(entities)
 
 
@@ -73,6 +75,36 @@ class AionFluxDoorSensor(CoordinatorEntity, BinarySensorEntity):
         if not device:
             return None
         val = device.get("telemetry", {}).get("door_open")
+        if val is None:
+            return None
+        return bool(val)
+
+
+class AionFluxLeakSensor(CoordinatorEntity, BinarySensorEntity):
+    """Water leak (rope / point leak sensors). ON = leak detected."""
+
+    def __init__(self, coordinator: AionFluxCoordinator, device_id: str) -> None:
+        super().__init__(coordinator)
+        self._device_id = device_id
+        dev = coordinator.data[device_id]
+        slug = dev["dev_eui"]
+        self._attr_unique_id = f"aionflux_{slug}_water_leak"
+        self._attr_name = f"{dev['name']} Water Leak"
+        self._attr_device_class = BinarySensorDeviceClass.MOISTURE
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, slug)},
+            name=dev["name"],
+            manufacturer="AionFlux",
+            model="LoRaWAN Sensor",
+            configuration_url=coordinator.api_url,
+        )
+
+    @property
+    def is_on(self) -> bool | None:
+        device = self.coordinator.data.get(self._device_id)
+        if not device:
+            return None
+        val = device.get("telemetry", {}).get("water_leak")
         if val is None:
             return None
         return bool(val)
